@@ -1,0 +1,60 @@
+import java.util.*;
+
+public class NumberGame {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Random r = new Random();
+
+        int totalScore = 0, roundsWon = 0;
+
+        while (true) {
+            int number = r.nextInt(100) + 1; // 1 to 100
+            int attempts = 10;
+            boolean win = false;
+
+            System.out.println("\n=== Number Guessing Game ===");
+            System.out.println("Guess the number between 1 and 100");
+            System.out.println("You have " + attempts + " attempts.");
+
+            while (attempts > 0) {
+                System.out.print("Enter your guess: ");
+                int guess = sc.nextInt();
+
+                if (guess == number) {
+                    System.out.println(" Correct! You guessed the number.");
+                    win = true;
+                    roundsWon++;
+                    totalScore += attempts; // More remaining attempts = Higher score
+                    break;
+                } else if (guess > number) {
+                    System.out.println(" Too High!");
+                } else {
+                    System.out.println(" Too Low!");
+                }
+
+                attempts--;
+                if (attempts > 0)
+                    System.out.println("Attempts left: " + attempts);
+            }
+
+            if (!win) {
+                System.out.println(" Game Over! The correct number was: " + number);
+            }
+
+            System.out.println("\nScore: " + totalScore);
+            System.out.println("Rounds Won: " + roundsWon);
+
+            System.out.print("\nPlay Again? (yes/no): ");
+            String choice = sc.next();
+
+            if (!choice.equalsIgnoreCase("yes"))
+                break;
+        }
+
+        System.out.println("\nThanks for playing!");
+        System.out.println("Final Score: " + totalScore);
+        System.out.println("Rounds Won: " + roundsWon);
+
+        sc.close();
+    }
+}
